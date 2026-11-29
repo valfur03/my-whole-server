@@ -61,13 +61,7 @@ services:
     depends_on:
       - database
       - redis
-      - ldap
     environment:
-      AUTHELIA_AUTHENTICATION_BACKEND_LDAP_ADDITIONAL_USERS_DN: ou=${LDAP_USER_DC}
-      AUTHELIA_AUTHENTICATION_BACKEND_LDAP_ADDITIONAL_GROUPS_DN: ou=${LDAP_GROUP_DC}
-      AUTHELIA_AUTHENTICATION_BACKEND_LDAP_BASE_DN: ${LDAP_BASE_DN}
-      AUTHELIA_AUTHENTICATION_BACKEND_LDAP_PASSWORD: ${LDAP_ADMIN_PASSWORD}
-      AUTHELIA_AUTHENTICATION_BACKEND_LDAP_USER: ${AUTHELIA_LDAP_USER}
       AUTHELIA_JWT_SECRET: ${AUTHELIA_JWT_SECRET}
       AUTHELIA_NOTIFIER_SMTP_USERNAME: ${SMTP_USERNAME}
       AUTHELIA_NOTIFIER_SMTP_SENDER: "${AUTHELIA_SYSTEM_EMAIL_SENDER} <${AUTHELIA_SYSTEM_EMAIL}>"
@@ -80,6 +74,8 @@ services:
       HOST_IP: ${HOST_IP}
       AUTHELIA_STORAGE_ENCRYPTION_KEY: ${AUTHELIA_STORAGE_ENCRYPTION_KEY}
       X_AUTHELIA_CONFIG_FILTERS: template
+    volumes:
+      - authelia_users:/users
     networks:
       - backend
       - proxy
@@ -99,6 +95,9 @@ volumes:
   database:
   ldap-config:
   ldap-database:
+  # TODO drop external, this is a safety net to avoid the volume from being created if it does not exist
+  authelia_users:
+    external: true
 
 networks:
   backend:

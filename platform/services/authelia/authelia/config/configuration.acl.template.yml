@@ -1,4 +1,5 @@
 access_control:
+  default_policy: deny
   networks:
   - name: internal
     networks:
@@ -28,18 +29,18 @@ access_control:
     policy: bypass
   - domain: "vault.${BASE_DOMAIN}"
     policy: deny
+  # Allow One Factor authentication for otel-collector to machine accounts
+  - domain: "*.collector.traces.${BASE_DOMAIN}"
+    subject:
+    - ["group:service", "group:app-otel-collector"]
+    policy: one_factor
   # Requires One Factor authentication for all routes
   - domain: "*.${BASE_DOMAIN}"
     subject:
-    - ["group:admin"]
+    - ["group:admins"]
     policy: one_factor
-  # Allow One Factor authentication for s-pdf to bureaucrat users
+  # Allow One Factor authentication for s-pdf to Stirling-PDF users
   - domain: "s-pdf.${BASE_DOMAIN}"
     subject:
-    - ["group:bureaucrat"]
-    policy: one_factor
-  # Allow One Factor authentication for otel-collector to otel-collector user
-  - domain: "*.collector.traces.${BASE_DOMAIN}"
-    subject:
-    - ["user:otel-collector"]
+    - ["group:app-stirling-pdf"]
     policy: one_factor

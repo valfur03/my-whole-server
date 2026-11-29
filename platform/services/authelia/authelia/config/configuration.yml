@@ -1,11 +1,18 @@
 authentication_backend:
-  ldap:
-    url: ldap://ldap
-    users_filter: (&({username_attribute}={input})(objectClass=iNetOrgPerson))
-    username_attribute: cn
-    display_name_attribute: sn
-    groups_filter: (&(uniquemember={dn})(objectclass=groupOfUniqueNames))
-    group_name_attribute: cn
+  file:
+    path: /users/users.yml
+    watch: true
+server:
+  endpoints:
+    authz:
+      forward-auth:
+        implementation: ForwardAuth
+        authn_strategies:
+          - name: HeaderAuthorization
+            schemes:
+              - Basic
+            scheme_basic_cache_lifespan: 5m
+          - name: CookieSession
 storage:
   postgres:
     host: database
