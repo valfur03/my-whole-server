@@ -18,6 +18,7 @@ services:
       - ../common/scripts:/common-scripts:ro
       - adguard-conf:/volumes/adguard-conf:ro
       - adguard-work:/volumes/adguard-work:ro
+      - authelia-users:/volumes/authelia-users:ro
       - komodo-keys:/volumes/komodo-keys:ro
       - /etc/komodo/backups:/volumes/komodo-backups:ro
       - wireguard:/volumes/wireguard:ro
@@ -32,6 +33,9 @@ volumes:
   adguard-work:
     external: true
     name: wireguard_adguard-work
+  authelia-users:
+    external: true
+    name: authelia_users
   komodo-keys:
     external: true
     name: komodo_keys

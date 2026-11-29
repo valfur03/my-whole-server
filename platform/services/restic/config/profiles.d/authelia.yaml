@@ -12,6 +12,12 @@ authelia-postgres:
     stdin-command: docker exec authelia-database-1 sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"'
     stdin-filename: authelia-postgres.sql
 
+authelia-users:
+  inherit: authelia-repository
+  backup:
+    source:
+      - /volumes/authelia-users
+
 authelia-ldap-config:
   inherit: authelia-repository
   backup:
