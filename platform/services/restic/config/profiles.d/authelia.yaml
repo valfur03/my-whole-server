@@ -17,15 +17,3 @@ authelia-users:
   backup:
     source:
       - /volumes/authelia-users
-
-authelia-ldap-config:
-  inherit: authelia-repository
-  backup:
-    stdin-command: docker exec authelia-ldap-1 slapcat -n 0
-    stdin-filename: authelia-ldap-config.ldif
-
-authelia-ldap-data:
-  inherit: authelia-repository
-  backup:
-    stdin-command: docker exec authelia-ldap-1 slapcat -n 1
-    stdin-filename: authelia-ldap-data.ldif
