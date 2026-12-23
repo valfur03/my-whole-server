@@ -104,6 +104,7 @@ services:
       - PGID=0
       - TZ=Europe/Paris
       - SONARR__AUTH__METHOD=External
+      - SONARR__AUTH__APIKEY=${SONARR_API_KEY:?}
     volumes:
       - sonarr-config:/config
       - /data:/data
@@ -126,6 +127,7 @@ services:
       - PGID=0
       - TZ=Europe/Paris
       - RADARR__AUTH__METHOD=External
+      - RADARR__AUTH__APIKEY=${RADARR_API_KEY:?}
     volumes:
       - radarr-config:/config
       - /data:/data
