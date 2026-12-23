@@ -21,14 +21,13 @@ services:
     environment:
       VPN_SERVICE_PROVIDER: custom
       VPN_TYPE: wireguard
+      FIREWALL_VPN_INPUT_PORTS: "34095"
       TZ: Europe/Paris
     networks:
       - proxy
       - seedbox-indexer
       - seedbox-metrics
       - seedbox-torrenting
-    ports:
-      - 53490:34095
     labels:
       traefik.http.routers.qbittorrent.rule: Host(`qbittorrent.${BASE_DOMAIN}`)
       traefik.http.routers.qbittorrent.service: qbittorrent
