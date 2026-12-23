@@ -1,7 +1,5 @@
+# Stopped on 2026-12-23: no new backups, the old snapshots and the weekly-money_database volume are kept.
 weekly-money:
   repository: $RESTIC_REPOSITORY_BASE/weekly-money
   check:
     with-cache: false
-  backup:
-    stdin-command: docker exec weekly-money-database-1 sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"'
-    stdin-filename: weekly-money-postgres.sql
