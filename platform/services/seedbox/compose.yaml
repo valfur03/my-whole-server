@@ -76,6 +76,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Europe/Paris
+      - PROWLARR__AUTH__METHOD=External
     volumes:
       - prowlarr-config:/config
     network_mode: "service:vpn"
