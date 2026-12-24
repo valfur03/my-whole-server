@@ -12,8 +12,10 @@ services:
       vpn:
         ipv4_address: "10.8.1.3"
     labels:
+      traefik.http.middlewares.adguard-auth-header.headers.customrequestheaders.Authorization: Basic ${ADGUARD_BASIC_AUTH_TOKEN}
       traefik.http.routers.adguard.rule: Host(`adguard.${BASE_DOMAIN}`)
       traefik.http.routers.adguard.tls: true
+      traefik.http.routers.adguard.middlewares: authelia@docker, adguard-auth-header@docker
       traefik.http.services.adguard.loadbalancer.server.port: 80
       traefik.enable: true
     restart: unless-stopped
