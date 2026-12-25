@@ -30,6 +30,8 @@ services:
     networks:
       proxy:
         aliases:
+          # During an OIDC login, the app itself asks Authelia for the user's identity.
+          # This alias lets it reach Authelia without leaving the Docker network.
           - auth.${BASE_DOMAIN}
       socket: {}
       metrics: {}
