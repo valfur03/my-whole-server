@@ -78,7 +78,7 @@ services:
     restart: unless-stopped
 
   otel-collector:
-    image: grafana/alloy:v1.16.1@sha256:51aeb9d829239345070619dad3edd6873186f913c84f45b365b74574fcb38ec0
+    image: grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74
     command:
       - run
       - --server.http.listen-addr=0.0.0.0:12345
