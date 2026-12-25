@@ -28,9 +28,11 @@ services:
       - acme:/etc/traefik/acme
       - ./traefik.yml:/etc/traefik/traefik.yml:ro
     networks:
-      - proxy
-      - socket
-      - metrics
+      proxy:
+        aliases:
+          - auth.${BASE_DOMAIN}
+      socket: {}
+      metrics: {}
     extra_hosts:
       - host.docker.internal:172.17.0.1
     secrets:
