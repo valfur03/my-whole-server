@@ -26,7 +26,7 @@ services:
       - backend
 
   app:
-    image: nextcloud:33.0.10-fpm@sha256:300d5d884741146834f5714974daa7c1cc847028551efe276b9a652a18e165ab
+    image: nextcloud:33.0.12-fpm@sha256:836e01b9d5deb0d63ed323a21e28cfad1d877f4df8a1951b2b5b071e2bd14c2c
     depends_on:
       - database
       - redis
